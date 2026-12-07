@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Fran paga la birra</title>
+	<meta charset="utf-8">
+	<link href="https://fonts.googleapis.com/css?family=Indie+Flower" rel="stylesheet">
+	<script>
+		intentos=10;
+		contador=0;
+		numero=Math.floor((Math.random() * 100)+ 1);
+		function inicio(){
+			document.getElementById("jugadas").style.display="none";
+			document.getElementById("tutorial").style.display="none";
+			document.getElementById("jueguito").style.display="none";
+			document.getElementById("ganador").style.display="none";
+			document.getElementById("perdedor").style.display="none";
+		}
+		function mostrar_puntuacion(){
+			document.getElementById("jugadas").style.display="block";
+		}
+		function cerrar_puntuacion(){
+			document.getElementById("jugadas").style.display="none";
+		}
+		function mostrar_info(){
+			document.getElementById("tutorial").style.display="block";	
+		}
+		function cerrar_info(){
+			document.getElementById("tutorial").style.display="none";	
+		}
+		function mostrar_juego(){
+			document.getElementById("jueguito").style.display="block";
+		}
+		function cerrar_juego(){
+			document.getElementById("jueguito").style.display="none";
+		}
+		function comprueba(){	
+			jugar=document.getElementById("jugada").value;
+			if(jugar<numero){
+				document.getElementById("pista").innerHTML="Es mayor";
+				contador=contador+1;
+				intentos=intentos-1;
+				document.getElementById("intentos").innerHTML=intentos;
+			}
+			if(jugar>numero){
+				document.getElementById("pista").innerHTML="Es menor";
+				contador=contador+1;
+				intentos=intentos-1;
+				document.getElementById("intentos").innerHTML=intentos;
+				
+			}
+			if(jugar==numero){
+				document.getElementById("pista").innerHTML="Correcto";
+				contador=contador+1;
+				document.getElementById("resultado").innerHTML="Fran paga la birra";
+				document.getElementById("cuerpol").style.backgroundImage="url('fondo2.jpg')";
+				document.getElementById("columna3").style.display="hidden";
+				document.getElementById("ganador").style.display="block";	
+			}
+			if(intentos==0){
+				document.getElementById("boton").disabled="true";
+				document.getElementById("perdedor").style.display="block";
+				document.getElementById("columna3").style.display="hidden";
+				document.getElementById("resultado").innerHTML="Tu pagas la birra pringao";
+			}
+			switch(contador){
+				case 1:
+				document.getElementById("1").innerHTML=document.getElementById("jugada").value;
+				document.getElementById("jugada").value="";
+				break;
+
+				case 2:
+				document.getElementById("2").innerHTML=document.getElementById("jugada").value;
+				document.getElementById("jugada").value="";
+				break;
+
+				case 3:
+				document.getElementById("3").innerHTML=document.getElementById("jugada").value;
+				document.getElementById("jugada").value="";
+				break;			
+
+				case 4:
+				document.getElementById("4").innerHTML=document.getElementById("jugada").value;
+				document.getElementById("jugada").value="";
+				break;
+
+				case 5:
+				document.getElementById("5").innerHTML=document.getElementById("jugada").value;
+				document.getElementById("jugada").value="";
+				break;
+				
+				case 6:
+				document.getElementById("6").innerHTML=document.getElementById("jugada").value;
+				document.getElementById("jugada").value="";
+				break;
+
+				case 7:
+				document.getElementById("7").innerHTML=document.getElementById("jugada").value;
+				document.getElementById("jugada").value="";
+				break;
+
+				case 8:
+				document.getElementById("8").innerHTML=document.getElementById("jugada").value;
+				document.getElementById("jugada").value="";
+				break;
+
+				case 9:
+				document.getElementById("9").innerHTML=document.getElementById("jugada").value;
+				document.getElementById("jugada").value="";
+				break;
+
+				case 10:
+				document.getElementById("10").innerHTML=document.getElementById("jugada").value;
+				document.getElementById("jugada").value="";
+				break;
+			}
+		}
+	</script>
+	<style>
+		/* ################ CUERPO GENERAL ################ */
+		body
+		{
+			background-image: url(fondo1.jpg);
+			background-repeat: no-repeat;
+			background-size: 100% auto;
+		}
+		/* ################ CONTENEDOR GENERAL ############ */
+		#contenedor
+		{
+			display: flex;
+			flex-wrap: wrap;
+			flex-direction: row;
+		}
+		/* ################ ICONO CERRAR ################## */
+		.icono_cerrar
+		{
+			margin-left: 1em;
+			width: 1.8em;
+			height: 1.8em;
+			margin-top: 0.3em;
+		}
+		/* ################ PUNTUACIONES ################# */
+		#puntuacion /*contenedor*/
+		{
+			width: 100px;
+			height: 100px;
+			margin-top: 27.2em;
+			margin-left: 25.2em;
+			z-index: 1;
+			position: absolute;
+		}
+		#jugadas 
+		{
+			width: 120%;
+			color:white;
+			font-family: 'Indie Flower', cursive;
+    		background-image: url(pizarra.jpg);
+  		}
+  		#jugadas td:first-child
+  		{
+  			width: 50%;
+  		}
+		#icono_pizarra
+		{
+			width: 1.8em;
+			height: 1.8em;
+		}
+		/* ################ COMO SE JUEGA ################ */
+		#informacion /*contenedor*/
+		{
+			color:white;
+			width: 200px;
+			text-align: center;
+			z-index: 2;
+			margin-left: 52em;
+			margin-top: 27em;
+			position: absolute;
+		}
+		#informacion th
+		{
+			background-color:#0b18b2;
+		}
+		#informacion td 
+		{
+			background-color:#bec8ca;
+			color: black;
+		}
+		/* ################ JUEGO PRINCIPAL ################ */
+		#juego /*contenedor*/
+		{
+			width: 100px;
+			color: white;
+			z-index: 3;
+			position: absolute;
+			margin-left:34.7em;
+			margin-top:28em;
+		}
+		#jueguito
+		{
+			width: 100%;
+		}
+		#columna2
+		{
+			background-color: #867e7c;
+			color: white;
+			font-weight: bold;
+			border: 0;
+			margin-top: 500em;
+		}
+		#titulo{
+			background-color:#0b18b2;
+		}
+		.columna3{
+			background-color:#bec8ca;
+			color: black;
+		}
+		/* ############## BOTONES DE ACCION #############*/
+		#botones
+		{
+			margin-left: 34.4em;
+			margin-top: 40em;
+			z-index: 4;
+			position: absolute;
+		}
+		/* ############## GIF RESULTADO #############*/
+		#ganador
+		{
+			 width: 18%;
+			 transform: rotate(-50deg);
+			 position: absolute;
+			 z-index: 5;
+			 margin-top:28em;
+			 margin-left: 8em;
+		}
+		#perdedor
+		{
+			 width: 18%;
+			 position: absolute;
+			 z-index: 6;
+			 margin-top:28em;
+			 margin-left: 10em;
+			 background-color:rgba(0, 0, 0, 0.5);
+		}
+		#puerta
+		{
+			position: absolute;
+			z-index: 6;
+		}
+		
+	</style>
+</head>
+<body id="cuerpol" onload="inicio()">	
+	<section id="puerta"><a href="../lobby/index.html"><img src="puerta.jpg"></a></section>
+	<section id="ganador">
+		<img src="ganador.gif">
+	</section>
+	<section id="perdedor">
+		<img src="perdedor.gif">
+	</section>
+	<section id="puntuacion">
+		<table id="jugadas" border=1>
+			<tr><td colspan="2">SCOREBOARD<img src="cerrar.png" id="icono_pizarra" onclick="cerrar_puntuacion()"></td></tr>
+			<tr><td>1</td><td id="1"></td></tr>
+			<tr><td>2</td><td id="2"></td></tr>
+			<tr><td>3</td><td id="3"></td></tr>
+			<tr><td>4</td><td id="4"></td></tr>
+			<tr><td>5</td><td id="5"></td></tr>
+			<tr><td>6</td><td id="6"></td></tr>
+			<tr><td>7</td><td id="7"></td></tr>
+			<tr><td>8</td><td id="8"></td></tr>
+			<tr><td>9</td><td id="9"></td></tr>
+			<tr><td>10</td><td id="10"></td></tr>
+		</table>
+	</section>
+	<section id="informacion">
+		<table id="tutorial">
+			<tr><th>¿Como se juega?<img src="cerrar.png" class="icono_cerrar" onclick="cerrar_info()"></th></tr>
+			<tr><td>Debe adivinar un numero pensado por la máquina entre 1 y 100. Tiene 10 intentos, si acierta antes Fran paga la birra. Si no usted paga la birra (que pringaaaaaaaao/a)</td></tr>
+		</table>
+	</section>
+	<secton id="juego">
+		<table id="jueguito">
+			<tr><th colspan="2" id="titulo">FRANKITANOR<img src="cerrar.png" class="icono_cerrar" onclick="cerrar_juego()"></th></tr>
+			<tr id="columna2"> 
+				<td>Intentos Restantes</td>
+				<td>¿Mayor o menor?</td>
+			</tr>
+			<tr class="columna3"> 
+				<td id="intentos"></td>
+				<td id="pista"></td>
+			</tr>
+			<tr class="columna3"> 
+				<td colspan="2" id="resultado"></td>
+			</tr>
+			<tr class="columna3" id="columna3">
+				<td>
+					<input type="text" name="jugada" id="jugada" placeholder="Introduzca un numero del 1-100">
+				</td>
+				<td>
+					<input type="button" id="boton" value="comprobar" onclick="comprueba()">
+				</td>
+			</tr>
+		</table>
+	</secton>
+	<section id="botones">
+	<input type="button" name="puntuacion" value="puntuacion" onclick="mostrar_puntuacion()">
+	<input type="button" name="juego" value="juego" onclick="mostrar_juego()">
+	<input type="button" name="info" value="¿Como se juega?" onclick="mostrar_info()">
+	</section>
+</body>
+</html>
