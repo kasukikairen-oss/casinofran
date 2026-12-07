@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+    <title>Maquina Dados</title>
+   	<link rel="stylesheet" type="text/css" href="css/estilo.css">
+
+    <script>
+	    face0=new Image()
+	    face0.src="img/1.png"
+	    face1=new Image()
+	    face1.src="img/2.png"
+	    face2=new Image()
+	    face2.src="img/3.png"
+	    face3=new Image()
+	    face3.src="img/4.png"
+	    face4=new Image()
+	    face4.src="img/5.png"
+		face5=new Image()
+	    face5.src="img/6.png"
+    </script>
+</head>
+<body>
+	<script>
+    	at=0;
+    	aj=0;
+    	sum1=0;
+    	sum2=0;
+    	base=[0];
+    	
+    	function apuesta(){
+    		aj=parseInt(prompt("Introduzca su apuesta"));
+    		alert("La Banca Apuesta!");
+    		ab=aj;
+    		at=ab+aj;
+    		document.getElementById('apj').innerHTML=aj+" €";
+    		document.getElementById('apb').innerHTML=ab+" €";
+    		document.getElementById('apt').innerHTML=at+" €";
+    		lanzar();
+    	}
+	    function lanzar(){
+
+			rand=Math.round(Math.random()*5);
+			rand2=Math.round(Math.random()*5);
+			sum1=(rand+rand2)+2;
+			
+			document.images["juga"].src=eval("face"+rand+".src");
+			document.images["juga2"].src=eval("face"+rand2+".src");
+			
+			}
+	    function lanzarbanca(){
+			rand3=Math.round(Math.random()*5);
+			rand4=Math.round(Math.random()*5);
+			sum2=(rand3+rand4)+2;
+		
+			document.images["banca"].src=eval("face"+rand3+".src");
+			document.images["banca2"].src=eval("face"+rand4+".src");
+			
+			win();
+	    }
+		function win(){
+			fin=prompt("Va a volver a Jugar? (s/n)");
+			while (fin!="n") {
+				if (sum1>sum2) {
+		    		wi=sum1;
+		    		g1="<p><img src='img/win.gif'></p>";
+		    		pe1=document.getElementById('jug1').innerHTML=g1; 
+		    			    		
+		    	}
+		    	else{
+		    		wi=sum2;	    		
+		    		g2="<p><img src='img/loose.gif'></p>";
+		    		pe2=document.getElementById('jug1').innerHTML=g2; 
+		    	}							
+		    	base.push(wi);
+
+		    	pe4=document.getElementById('jug2').innerHTML="<p>"+base+"</p>";
+		    	aa=document.getElementById('dinero').innerHTML="<p>"+at+" €</p>";
+		    	apuesta();
+		    	lanzarbanca();
+			}
+			if (sum1>sum2) {
+		    		wi=sum1;
+		    		g1="<p><img src='img/win.gif'></p>";
+		    		pe1=document.getElementById('jug1').innerHTML=g1;    				    	}
+		    	else{
+		    		wi=sum2;	    		
+		    		g2="<p><img src='img/loose.gif'></p>";
+		    		pe2=document.getElementById('jug1').innerHTML=g2; 
+		    	}			
+		    	base.push(wi);
+		    	pe4=document.getElementById('jug2').innerHTML="<p>"+base+"</p>";
+		    	aa=document.getElementById('dinero').innerHTML="<p>"+at+" €</p>";
+		    }
+    </script>
+	<section id="puerta"><a href="../lobby/index.html"><img src="puerta.jpg"></a></section>
+	<section id="mesa">
+		<section id="jugador">
+			<article id="tit">
+				<h3>JUGADOR</h3>
+			</article>
+			<article id="dadoj">
+			    <img class="dadoj" src="" name="juga">
+				<img class="dadoj" src="" name="juga2">
+		 	</article>
+		 </section>
+		 <section class="bot">
+		 	<article>			    
+				    <button type="button" onClick="apuesta()">Apusta Y Tira</button>
+			</article>
+		</section>
+		<article id="apuesta">
+			<table border="1">
+				<tr>
+					<th colspan="2">Apuestas</th>
+				</tr>
+				<tr>
+					<td>Jugador</td>
+					<td>Banca</td>
+				</tr>
+				<tr>
+					<td id="apj"></td>
+					<td id="apb"></td>
+				</tr>
+				<tr>
+					<td colspan="2"><h4>Apuesta Total</h4></td>
+				</tr>
+				<tr>
+					<td colspan="2" id="apt"></td>
+				</tr>
+			</table>
+		</article>
+		<section id="banca">
+			<article id="tit2">
+				<h3>BANCA</h3>
+			</article>
+			<article id="dadob">
+			    <img class="dadob" src="" name="banca">
+				<img class="dadob" src="" name="banca2">
+		 	</article>
+		</section>
+		<section class="bot2">
+		 	<article>			    
+				    <button type="button" onClick="lanzarbanca()">Lanzar dado banca</button>
+			</article>
+		</section>
+		<section id="pre">			
+			<article class="abu" id="jug1"></article>
+			<br>
+			<article class="abu" id="dinero"></article>
+		</section>
+	</section>
+	<section id="pre2">
+			<h4 class="titul">Tiradas:</h4>
+			<article class="abu" id="jug2"></article>
+	</section>
+</body>
+</html>
