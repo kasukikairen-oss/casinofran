@@ -1,0 +1,94 @@
+        #mesa{          
+            background-image: url(../img/mesa.jpg);
+            background-repeat: no-repeat;
+            background-size: 100%;
+            height: 20em;
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            font-size: 20px;
+        }
+        h3{
+            display: flex;
+            flex-flow: row wrap;
+            font-size: 28px;
+            z-index: 3;
+            margin-top: 11.2em;
+            margin-left: 8em;
+            color: white;
+            }
+
+        #tit{
+            margin-left: -5em;
+        }
+        #tit2{
+            margin-left: -5em;
+        }
+        .bot{
+            z-index: 4;
+            margin-top: 18.5em;
+            margin-left: -20em;
+        }
+        .bot2{
+            z-index: 5;
+            margin-top: -1em;
+            margin-left: 28em;
+        }
+        #jugador{
+            width: 40%;
+        }
+        #banca{
+            width: 40%;
+        }
+        #dadoj{
+            z-index: 1;
+            margin-top: -10em;
+            margin-left: -3em;
+            width: 52%;
+            }
+        .dadoj{
+            width: 30%;
+        }
+        #dadob{
+            z-index: 2;
+            margin-top: -10em;
+            margin-left: 12em;
+            width: 52%;
+            }
+        .dadob{
+            width: 30%;
+        }
+        #apuesta{
+            margin-top: 2em;
+            margin-left: 15em;
+        }
+        table{
+            background-color: rgba(255, 255, 255, 0.5);
+            color:black;
+        }
+        #pre{
+            z-index: 6;
+            margin-top: 13em;
+            font-size: 30px;
+        }
+        #jug1{
+            z-index: 6;
+            margin-top: -16em;
+            margin-left: -20em;
+            font-size: 30px;
+        }
+        #dinero{
+            z-index: 7;
+            margin-top: -6em;
+            margin-left: -26em;
+            font-size: 30px;
+        }
+        .titul{
+            font-size: 20px;
+            margin-left: 50px;
+        }
+        .abu{
+            margin-left: 50px;
+        }
