@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Juego BlackJack</title>
+	<meta charset="utf-8">
+    <script>
+    	MazoCartas=["11C","2C","3C","4C","5C","6C","7C","8C","9C","10C","JC","QC","KC",
+    				"11T","2T","3T","4T","5T","6T","7T","8T","9T","10T","JT","QT","KT",
+    				"11D","2D","3D","4D","5D","6D","7D","8D","9D","10D","JD","QD","KD",
+					"11P","2P","3P","4P","5P","6P","7P","8P","9P","10P","JP","QP","KP",
+					];
+		TotalJugada=0;
+		TotalJugadaBankia=0;	
+		CartademiJuego=0;
+		CartadeJuegoBankia=5;
+		BanderaalUno=0;
+
+		function inicio(){
+			document.getElementById("BotonPedirCarta").disabled=true;
+            document.getElementById("BotonPedirCarta").style.backgroundImage="url(img/botones/jugarboton2.png)";
+            document.getElementById("BotonPlantarse").disabled=true;
+            document.getElementById("BotonPlantarse").style.backgroundImage="url(img/botones/plantarse2.png)";
+		}
+		/*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+		/*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+		/*~~~~~~~DRAG AN DROP BY W3C~~~~~~~~*/
+		/*~~~~~~~~~~~~~ INICIO ~~~~~~~~~~~~~*/
+		/*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+		function allowDrop(ev) {
+		    ev.preventDefault();
+		}
+
+		function drag(ev) {
+		    ev.dataTransfer.setData("text", ev.target.id);
+		}
+
+		function drop(ev) {
+		    ev.preventDefault();
+		    var data = ev.dataTransfer.getData("text");
+		    ev.target.appendChild(document.getElementById(data));
+		    document.getElementById("apu").src="img/fichas/ficha.png";
+		    //document.getElementById("drag1").style.visibility="visible";
+		    document.getElementById("BotonPedirCarta").disabled=false;
+		    document.getElementById("BotonPedirCarta").style.backgroundImage="url(img/botones/jugarboton.png)";
+		}
+		/*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+		/*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+		/*~~~~~~~DRAG AN DROP BY W3C~~~~~~~~*/
+		/*~~~~~~~~~~~~~ FIN ~~~~~~~~~~~~~*/
+		/*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/	
+
+        function jugarJugador(){
+        		//document.getElementById("apostar").disabled=true;
+        		document.getElementById("BotonPlantarse").disabled=false;
+        		document.getElementById("BotonPlantarse").style.backgroundImage="url(img/botones/plantarse.png)";
+        	    Valor_Relacionar=Math.round(Math.random()*51);
+        	    CartaaMostrar=MazoCartas[Valor_Relacionar];
+                valor=parseInt(CartaaMostrar);
+                if (CartaaMostrar=="") {
+                	return true;
+                	} else {
+                if (isNaN(valor)==true){
+                       valor=10;
+                	}          	    
+				}
+ 
+
+                TotalJugada=TotalJugada+valor;           
+                if(valor==11){
+                	BanderaalUno=BanderaalUno+1;		
+                }
+                CartademiJuego=CartademiJuego+1;
+                document.getElementById(CartademiJuego).innerHTML="<img src='img/cartas/"+CartaaMostrar+".png' class='fotocarta'>";
+                document.getElementById("SumademiJuego").innerHTML="<img src='img/MB/"+TotalJugada+".png' class='numero'>";
+                if ((TotalJugada<21)&& (CartademiJuego==5)){
+                	document.getElementById("SumademiJuego").innerHTML="<img src='img/MB/"+TotalJugada+".png' class='numero'>";
+                	document.getElementById("Mensaje").innerHTML="<img src='img/botones/ganador.png' class='resultado'>";
+                	document.getElementById("BotonPedirCarta").disabled=true;
+                	document.getElementById("BotonPlantarse").disabled=true;
+                	  document.getElementById("BotonPedirCarta").style.backgroundImage="url(img/botones/jugarboton2.png)";
+                	document.getElementById("BotonPlantarse").style.backgroundImage="url(img/botones/plantarse2.png)";  
+                }
+
+                if(TotalJugada>21){
+                	if (BanderaalUno>0){
+                		TotalJugada=TotalJugada-(BanderaalUno*10);
+                		document.getElementById("SumademiJuego").innerHTML="<img src='img/MB/"+TotalJugada+".png' class='numero'>";
+                		BanderaalUno=0;
+
+                		if(TotalJugada>21){
+                	       document.getElementById("SumademiJuego").innerHTML="<img src='img/MB/"+TotalJugada+".png' class='numero'>";
+                	       document.getElementById("Mensaje").innerHTML="<img src='img/botones/perdedor.png' class='resultado'>";
+                	       document.getElementById("BotonPedirCarta").disabled=true;
+                		   document.getElementById("BotonPlantarse").disabled=true;
+                		   document.getElementById("BotonPedirCarta").style.backgroundImage="url(img/botones/jugarboton2.png)";
+                			document.getElementById("BotonPlantarse").style.backgroundImage="url(img/botones/plantarse2.png)";
+                		}else{
+                		return true};
+                	}
+
+                	document.getElementById("SumademiJuego").innerHTML="<img src='img/MB/"+TotalJugada+".png' class='numero'>";
+                	document.getElementById("Mensaje").innerHTML="<img src='img/botones/perdedor.png' class='resultado'>";
+                	document.getElementById("BotonPedirCarta").disabled=true;
+                	document.getElementById("BotonPlantarse").disabled=true;
+                	document.getElementById("BotonPedirCarta").style.backgroundImage="url(img/botones/jugarboton2.png)";
+                	document.getElementById("BotonPlantarse").style.backgroundImage="url(img/botones/plantarse2.png)";
+                }
+                if(TotalJugada==21){
+                   document.getElementById("BotonPedirCarta").disabled=true;
+                   document.getElementById("BotonPedirCarta").style.backgroundImage="url(img/botones/jugarboton2.png)";
+                   jugarBanca();
+                }                
+                MazoCartas[Valor_Relacionar]="";            
+        }
+
+        function jugarBanca(){
+            document.getElementById("BotonPedirCarta").disabled=true;
+            document.getElementById("BotonPlantarse").disabled=true;
+            document.getElementById("BotonPedirCarta").style.backgroundImage="url(img/botones/jugarboton2.png)";
+            document.getElementById("BotonPlantarse").style.backgroundImage="url(img/botones/plantarse2.png)";
+            for (i = 0; i <= TotalJugada;i++) {
+                Valor_RelacionarBankia=Math.round(Math.random()*52);
+        	    CartaaMostrarBankia=MazoCartas[Valor_RelacionarBankia];
+        	    MazoCartas[Valor_RelacionarBankia]=""; 
+                valor=parseInt(CartaaMostrarBankia);
+                if (CartaaMostrarBankia=="") {
+                	jugarBanca();
+                	} else {
+                if (isNaN(valor)==true){
+                       valor=10;
+                	}          	    
+				}
+
+                TotalJugadaBankia=TotalJugadaBankia+valor;
+                CartadeJuegoBankia=CartadeJuegoBankia+1;
+                if((TotalJugadaBankia>17)&&(valor==11)) {
+                	if (TotalJugadaBankia<TotalJugada){
+                		document.getElementById("BotonPedirCarta").disabled=true;
+                	document.getElementById("BotonPlantarse").disabled=true;
+                	document.getElementById("BotonPedirCarta").style.backgroundImage="url(img/botones/jugarboton2.png)";
+                	document.getElementById("BotonPlantarse").style.backgroundImage="url(img/botones/plantarse2.png)";
+                	document.getElementById("SumadesuJuego").innerHTML="<img src='img/MB/"+TotalJugadaBankia+".png' class='numero'>";
+                	document.getElementById("Mensaje").innerHTML="<img src='img/botones/ganador.png' class='resultado'>";
+                	}
+                }
+
+                document.getElementById(CartadeJuegoBankia).innerHTML="<img src='img/cartas/"+CartaaMostrarBankia+".png' class='fotocarta'>";
+                document.getElementById("SumadesuJuego").innerHTML="<img src='img/MB/"+TotalJugadaBankia+".png' class='numero'>";
+
+                if(TotalJugadaBankia>21){
+                	document.getElementById("BotonPedirCarta").disabled=true;
+                	document.getElementById("BotonPlantarse").disabled=true;
+                	document.getElementById("BotonPedirCarta").style.backgroundImage="url(img/botones/jugarboton2.png)";
+                	document.getElementById("BotonPlantarse").style.backgroundImage="url(img/botones/plantarse2.png)";
+                	document.getElementById("SumadesuJuego").innerHTML="<img src='img/MB/"+TotalJugadaBankia+".png' class='numero'>";
+                	document.getElementById("Mensaje").innerHTML="<img src='img/botones/ganador.png' class='resultado'>";
+                    return true;
+                }               
+                if(TotalJugadaBankia>=TotalJugada){
+                	document.getElementById("BotonPedirCarta").disabled=true;
+                	document.getElementById("BotonPlantarse").disabled=true;
+                	document.getElementById("BotonPedirCarta").style.backgroundImage="url(img/botones/jugarboton2.png)";
+                	document.getElementById("BotonPlantarse").style.backgroundImage="url(img/botones/plantarse2.png)";
+                	document.getElementById("SumadesuJuego").innerHTML="<img src='img/MB/"+TotalJugadaBankia+".png' class='numero'>";
+                	document.getElementById("Mensaje").innerHTML="<img src='img/botones/perdedor.png' class='resultado'>";
+                    return true;
+                } 
+               // MazoCartas[Valor_RelacionarBankia]="";    
+
+                         }
+
+        }
+
+
+    </script>
+    <style>
+		#div1 {
+		    width: 100px;
+		    height: 100px;
+		    border: 1px solid #aaaaaa;
+		}
+		body{
+			background-image: url(img/fondo/tapete.png);
+			background-repeat: no-repeat;
+			background-size: 1280px 1000px;
+			color: #ffffff;
+		}
+		.fotocarta{
+			width: 100%;
+		}
+		#azafata{
+			display: flex;
+			flex-flow: row wrap;
+			justify-content: flex-end;
+			margin-top: 5%;
+		}
+		#bancal{
+			display: flex;
+			flex-flow: row wrap;
+			z-index: 1;
+			position: absolute;
+			margin-top: -15%;
+			margin-left: 10em;
+			width:90%;
+		}
+		#pagol{
+			display: flex;
+			flex-flow: row wrap;
+			z-index: 2;
+			position: absolute;
+			margin-top: 8%;
+			margin-left: -8.5%;
+		}
+		#jugadol{
+			display: flex;
+			flex-flow: row wrap;
+			z-index: 3;
+			position: absolute;
+			margin-top: 25%;
+			margin-left: 10em;
+			width: 90%;
+		}
+		#botoncicos{
+			display: flex;
+			flex-flow: row wrap;
+			z-index: 4;
+			position: absolute;
+			margin-top: 18%;
+			margin-left: 5%;
+			width: 1000px;		
+		}
+		#monedica{
+			position: relative;*/
+			margin-top: 60%;
+			margin-left: 25%;
+			width: 100px;
+		}
+		.cb td{
+			width: 150px;
+			height: 140px;
+		}
+		.jugador td{
+			width: 150px;
+			height: 140px;
+		}
+		.money{
+			margin-left: 50%;
+			width: 35%;
+			margin-top: -2em;
+		}
+		section{
+			width: 100%;
+		}
+		#avatarB{
+			width: 100%;
+		}
+		#avatarJ{
+			width: 100%;
+		}
+		#contenedor_avatar_B{
+			width: 50%;
+		}
+		#contenedor_avatar_J{
+			width: 70%;
+		}
+		.boton{
+			width: 30%;
+			height: 50px;
+		}
+		.boton1{
+			width: 75%;
+			height: 55px;
+			background-repeat: no-repeat;
+		}
+		.boton2{
+			width: 72%;
+			height: 55px;
+			background-repeat: no-repeat;
+		}
+		.resultado{
+			width: 100%;
+		}
+		.numero{
+			width: 100px;
+			height: 100px;
+		}
+		#puerta { 
+			margin-top: 22.5em; 
+		}
+		#puerta img {
+			width: 8.5em;
+		}
+	</style>
+</head>
+<body onload="inicio()">
+	<section id="azafata">
+		<table class="banca">
+			<tr>			
+		      	<td>
+		      		<img  src="img/fichas/casinito.png" width="200" height="200">
+		      	</td>
+	      	</tr>
+	  	</table>
+	</section>
+	<section id="bancal">
+	  	<table class="cb">
+		    <tr>
+	            <td id="6"></td>
+	            <td id="7"></td>
+	            <td id="8"></td>
+	            <td id="9"></td>
+	            <td id="10"></td>                                                
+	        </tr> 
+		</table>
+	</section>
+	<section id="pagol">
+	    <table class="money">
+	      	<tr>	      		
+	      		<td id="contenedor_avatar_B">
+	      			<img src="img/fondo/banca.png" id="avatarB">
+	      			<td id="SumadesuJuego"></td>
+	      		</td>
+            	<td>  			
+          			<div id="div1" ondrop="drop(event)" ondragover="allowDrop(event)">
+          		  		<img id="apu" src="img/fichas/apuesta.gif" width="100" height="100"> 
+          			</div>
+          		</td>
+          		<td id="contenedor_avatar_J">
+          			<img src="img/fondo/juegador.png" id="avatarJ">
+          			<td id="SumademiJuego"></td>
+          		</td>  
+            </tr>
+            <tr>
+            	<td id="Mensaje" colspan="5"></td>
+            </tr>
+	    </table>
+    </section>
+    <section id="jugadol">   
+        <table class="jugador">
+        	<tr>      
+	            <td id="1"></td>
+	            <td id="2"></td>
+	            <td id="3"></td>
+	            <td id="4"></td>
+	            <td id="5"></td>  
+          	</tr>
+        </table>
+    </section>
+    <section id="botoncicos">
+         <table class="boton">          
+	      <tr>
+			 <td>
+            	<input type="button" onclick="jugarJugador()" id="BotonPedirCarta" class="boton1">
+            </td>
+            <td>
+            	<input type="button" onclick="jugarBanca()" id="BotonPlantarse" class="boton2">
+            	
+            </td>
+          </tr>
+        </table>
+    </section>
+    <section id="monedica">
+    	<img id="drag1" src="img/fichas/ficha.png" draggable="true" ondragstart="drag(event)" width="100" height="100">
+    </section>
+    <section id="puerta"><a href="../lobby/index.html"><img src="puerta.jpg"></a></section>
+     
+          <!--<img id="drag1" src="img/fichas/ficha.png" draggable="true" ondragstart="drag(event)" width="100" height="100">-->
+    <!-- </section> -->
+</body>
+</html>
